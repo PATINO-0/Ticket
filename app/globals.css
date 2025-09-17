@@ -1,26 +1,66 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+
+/* ticket */
+.ticket {
+  position: relative;
+  background: #FCFDFE;
+  border-radius: theme('borderRadius.ticket');
+  box-shadow: theme('boxShadow.ticket');
+  overflow: visible;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* grid: [QR] [COSTURA] [CONTENIDO] [FRANJA] */
+.ticket-grid {
+  display: grid;
+  grid-template-columns: 340px 26px 1fr 96px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* costura perforada */
+.seam {
+  position: relative;
+}
+.seam::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  transform: translateX(-0.5px);
+  background-image: radial-gradient(circle, theme('colors.seamDot') 1.3px, transparent 1.3px);
+  background-size: 3px 8px;
+  background-repeat: repeat-y;
+  opacity: .95;
+}
+/* muescas alineadas */
+.seam .hole {
+  position: absolute;
+  left: 50%;
+  width: 38px;
+  height: 38px;
+  transform: translateX(-50%);
+  border-radius: 9999px;
+  background: linear-gradient(180deg,#E3912D,#CF7D18);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.8);
+  z-index: 2;
+}
+.seam .hole.top { top: -19px; }
+.seam .hole.bottom { bottom: -19px; }
+
+/* texto vertical */
+.vertical-rl { writing-mode: vertical-rl; text-orientation: mixed; }
+
+/* códigos grandes BOM/AMS */
+.code {
+  font-family: var(--font-montserrat);
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  line-height: .9;
+  color: theme('colors.navy');
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+/* superscript compacto */
+sup { font-size: 0.62em; vertical-align: super; line-height: 0; }
